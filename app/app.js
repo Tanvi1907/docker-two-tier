@@ -6,8 +6,8 @@ const methodOverride = require('method-override');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const DB_USER = process.env.MONGO_DB_USERNAME;
-const DB_PASSWORD = process.env.MONGO_DB_PASSWORD;
+const DB_USER = process.env.DB_USER;
+const DB_PASSWORD = process.env.DB_PASSWORD;
 const MONGO_DB_HOST = process.env.MONGO_DB_HOST;
 
 // localhost Connect to MongoDB

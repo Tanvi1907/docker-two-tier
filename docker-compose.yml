@@ -1,0 +1,31 @@
+services:
+  reminder:
+    container_name: reminder-app
+    image:  reminder
+    ports:
+      -  "8080:3000"
+    networks:
+      -  reminder-app
+    environment:
+      DB_USER: admin
+      DB_PASSWORD: test123
+      MONGO_DB_HOST: mongodb:27017
+
+  mongodb:
+    container_name:  mongodb
+    image:  mongo
+    networks:
+      -  reminder-app
+    volumes:
+      -  reminder-data:/data/db
+    environment:
+      MONGO_INITDB_USERNAME: admin
+      MONGO_INITDB_PASSWORD: test123
+      MONGO_INITDB_DATABASE: reminder
+volumes:
+  reminder-data:
+    name: reminder-data
+    external: true
+networks:
+  reminder-app:
+    name:  reminder-app
