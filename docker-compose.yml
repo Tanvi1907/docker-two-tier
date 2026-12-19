@@ -1,31 +1,37 @@
 services:
   reminder:
-    container_name: reminder-app
-    image:  reminder
+    container_name: priya
+    build:
+      context: .
+      dockerfile: build/Dockerfile
+    image: abhi
     ports:
-      -  "8080:3000"
+      - "8080:3000"
     networks:
-      -  reminder-app
+      - app-network
     environment:
       DB_USER: admin
-      DB_PASSWORD: test123
+      DB_PASSWORD: cat2810
       MONGO_DB_HOST: mongodb:27017
+    depends_on:
+      - mongodb
 
   mongodb:
-    container_name:  mongodb
-    image:  mongo
+    container_name: mongodb
+    image: mongo:latest
     networks:
-      -  reminder-app
+      - app-network
     volumes:
-      -  reminder-data:/data/db
+      - priya-v1:/data/db
     environment:
-      MONGO_INITDB_USERNAME: admin
-      MONGO_INITDB_PASSWORD: test123
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: cat2810
       MONGO_INITDB_DATABASE: reminder
+
 volumes:
-  reminder-data:
-    name: reminder-data
-    external: true
+  priya-v1:
+
 networks:
-  reminder-app:
-    name:  reminder-app
+  app-network:
+    driver: bridge
+
