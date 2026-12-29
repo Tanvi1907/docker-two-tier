@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: reminder-deploy
+    namespace: dev
+spec:
+   replicas: 3
+   selector:
+     matchLabels:
+           app: frontend
+   template:
+     metadata:
+       labels:
+         app: frontend
+     spec:
+       containers:
+          -  name: reminder-frontend
+             image: riya0201/reminder:v1
+             env:
+              - name: DB_USER
+                value: "admin"
+              - name: DB_PASSWORD
+                value: "abc123"
+              - name: MONGO_DB_HOST
+                value: "mongodb:27017"
+             ports:
+              - containerPort: 3000
