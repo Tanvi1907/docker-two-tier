@@ -24,4 +24,4 @@ spec:
               - name: MONGO_DB_HOST
                 value: "mongodb:27017"
              ports:
-              - containerPort: 3000
+              - containerPort: 3000 
